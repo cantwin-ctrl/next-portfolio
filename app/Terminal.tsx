@@ -9,7 +9,7 @@ Available commands:
   neofetch    System info
   skills      My skill set
   projects    What I'm building
-  scan        NRFBOX WiFi scanner (sim)
+  scan        WiFi scan (sim)
   deauth      Send deauth frames (sim)
   coffee      Brew some coffee
   hack        Enter hackertyper mode
@@ -28,8 +28,9 @@ const NEOFETCH = `
        ╚██╗ ██╔╝██╔═██╗     OS: Debian 13 trixie
         ╚████╔╝ ██║  ██╗    Kernel: Linux 6.12
          ╚═══╝  ╚═╝  ╚═╝    Shell: zsh + oh-my-zsh
-                             CPU: Celeron N4000 @ 1.1GHz
-                             RAM: 7.6GB
+                             CPU: i5-6200U @ 2.30GHz
+                             RAM: 15GB
+                             GPU: GeForce 940MX
                              Uptime: since 2004
                              Location: Siem Reap, KH
                              ☕ Coffee: overflow
@@ -45,12 +46,13 @@ PCB Design        ██████████░░░░░░░░░░  
 `;
 
 const PROJECTS = `
-🔌 NRFBOX          WiFi Deauth-Jammer (Final Project)
-🌐 Portfolio       Next.js static site on GitHub Pages
-🎮 Discord RPG     Python bot with SQLite on Raspberry Pi
-📊 Crypto Dashboard Multi-exchange price tracker + alerts
-📱 Android Tools   Shell scripts for rooted Android modding
-🎧 USB DAC Tuning  bit-perfect 384kHz on PulseAudio/ALSA
+⬇️ aria2x           aria2c for Android, connection caps removed
+🍷 winegame         per-game Wine prefixes, one command each
+📶 pother2          VPNHotspot fork: DNS filter, tether, watchdog
+🌐 Portfolio        this site — self-updating from the GitHub API
+📱 superpova2       sysctl/RPS tuning as a Magisk module
+🎧 USB DAC Tuning   bit-perfect 384kHz on PulseAudio/ALSA
+   ...the rest stays private.
 `;
 
 const NETWORKS = [
@@ -111,7 +113,7 @@ export default function Terminal() {
           break;
         case "scan":
           setScanning(true);
-          addLine("🔍 NRFBOX scanning 2.4GHz...");
+          addLine("🔍 scanning 2.4GHz...");
           const found: typeof NETWORKS = [];
           NETWORKS.forEach((n, i) => {
             setTimeout(() => {
@@ -148,7 +150,7 @@ export default function Terminal() {
           setScanNets([]);
           break;
         case "ls":
-          addLine("projects/  tools/  coffee.sh  nrfbox/  secrets/");
+          addLine("projects/  tools/  coffee.sh  pother2/  secrets/");
           break;
         case "pwd":
           addLine("/home/Vk");

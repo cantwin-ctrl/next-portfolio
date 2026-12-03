@@ -1,0 +1,47 @@
+{
+  "user": "cantwin-ctrl",
+  "includeForks": false,
+  "includeArchived": false,
+  "featured": ["aria2x", "winegame", "next-portfolio"],
+  "excluded": ["cantwin-ctrl", "portfolio-data"],
+  "overrides": {
+    "aria2x": {
+      "title": "aria2x",
+      "desc": "aria2c built from source for Android with the upstream connection limits stripped out — 1–256 connections per server and a 256K split floor instead of the stock caps. Arm64, NDK-compiled, with a small native UI on top. GPL-2.0, CI builds on every tag.",
+      "tags": ["C/C++", "NDK", "Android", "aria2"],
+      "order": 1
+    },
+    "winegame": {
+      "title": "winegame",
+      "desc": "Per-game Wine prefixes, one command each: make it, tune it, nuke it. Plain wine + winetricks, isolated prefixes under ~/.games, persistent env vars and DLL overrides, per-run logs, and a doctor mode that diagnoses missing runtimes and render problems. No Lutris daemon, just bash.",
+      "tags": ["Bash", "Wine", "Linux", "CLI"],
+      "order": 2
+    },
+    "next-portfolio": {
+      "title": "next-portfolio",
+      "desc": "This site. Next.js 16 + TypeScript, static-exported to GitHub Pages, GSAP-driven. The project grid you're reading is generated from the GitHub API at build time — no manual JSON edits, no third-party widgets.",
+      "tags": ["Next.js", "TypeScript", "GitHub Actions", "Pages"],
+      "order": 3
+    }
+  },
+  "manual": [
+    {
+      "name": "pother2",
+      "title": "pother2",
+      "desc": "A VPNHotspot fork rebuilt into the daily hotspot of a phone that was never meant to be one: built-in DNS filter with an 80k blocklist, USB tether auto-start on boot, and a watchdog that re-applies the tuning after netd wipes it. Everything lives inside a single Magisk module, nothing outside it.",
+      "tags": ["Android", "Magisk", "Kotlin", "netd"],
+      "url": "",
+      "private": true,
+      "order": 4
+    },
+    {
+      "name": "superpova2",
+      "title": "superpova2",
+      "desc": "Performance and network tuning as a Magisk module for a 2017 MediaTek phone. sysctl and RPS tuning that survives reboots, one command to apply, one to revert. The kernel has no BBR and no AQM, so everything is done with what 4.14 actually gives you.",
+      "tags": ["Android", "Magisk", "Shell", "sysctl"],
+      "url": "",
+      "private": true,
+      "order": 5
+    }
+  ]
+}

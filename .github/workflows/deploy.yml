@@ -3,7 +3,12 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # daily sync — 04:23 UTC
+    - cron: "23 4 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [sync-projects]
 
 permissions:
   contents: read
@@ -19,14 +24,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
+      - name: Sync projects from GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_repos.py
+
+      - name: Show project diff
+        run: |
+          git --no-pager diff --stat -- data/projects.json || true
+          git --no-pager diff -- data/projects.json || true
+
       - run: npm ci
-      - run: npm run build
+
+      - name: Build static export
+        run: |
+          echo "NEXT_PUBLIC_GIT_HASH=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_ENV"
+          npm run build
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
-      - uses: actions/deploy-pages@v4
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
